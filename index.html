@@ -135,7 +135,8 @@ button{cursor:pointer}
 .search{width:100%;border:0;background:var(--field);border-radius:999px;padding:11px 18px;min-height:44px;margin-bottom:12px}
 /* the type and colour filters stay pinned while the list scrolls */
 .pinned{position:sticky;top:var(--safe-t);z-index:10;background:var(--page);margin:0 -20px;padding:0 20px}
-.pinned::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:var(--safe-t);background:var(--page)}
+/* keeps the list from showing behind the status bar; fixed to the screen so it never covers the search box */
+#rail::before{content:"";position:fixed;left:0;right:0;top:0;height:var(--safe-t);z-index:10;background:var(--page)}
 .filters{display:flex;gap:20px;overflow-x:auto;scrollbar-width:none;margin:0 -20px;padding:2px 20px;border-bottom:1px solid var(--line)}
 .filters::-webkit-scrollbar{display:none}
 .filters button{flex:none;border:0;background:none;padding:10px 0;font-size:14px;color:var(--grey);border-bottom:1.5px solid transparent;margin-bottom:-1px;min-height:40px}
@@ -172,6 +173,7 @@ button{cursor:pointer}
 <section id="rail" class="view" aria-labelledby="rail-h" hidden>
   <div class="view-head">
     <h1 id="rail-h">Rail</h1>
+    <p class="muted" id="rail-total" role="status"></p>
   </div>
   <input class="search" id="search" type="search" placeholder="Search name, brand, colour or size" aria-label="Search the rail">
   <div id="rail-top"></div>
@@ -604,6 +606,7 @@ function buildRail() {
       }))];
   }));
   $('rail-empty').hidden = shown > 0;
+  $('rail-total').textContent = ITEMS.length + (ITEMS.length === 1 ? ' piece' : ' pieces') + ' in total';
   $('rail-count').textContent = shown + ' of ' + ITEMS.length;
   $('tally').hidden = rail.cat === 'All' && !rail.colour && !q;
   markRail();
